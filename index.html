@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Idioma da página: ajuda leitores de tela e o navegador -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se ajustar à largura do celular (responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AeroFit: diário de treino de academia para registrar exercícios, cargas e volume.">
+  <title>AeroFit | Diário de treino</title>
+
+  <!-- Arquivos das próximas etapas (CSS na etapa 2, JS na etapa 3) -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabeçalho do site: nome e menu de navegação -->
+  <header class="topo">
+    <h1>AeroFit</h1>
+    <p>Seu diário de treino de academia.</p>
+
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#novo-treino">Novo treino</a></li>
+        <li><a href="#historico">Histórico</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal: só existe um <main> por página -->
+  <main>
+
+    <!-- Seção 1: formulário para registrar um exercício -->
+    <section id="novo-treino">
+      <h2>Novo treino</h2>
+
+      <!-- novalidate: a validação será feita por nós, com JavaScript -->
+      <form id="form-treino" novalidate>
+        <div class="campo">
+          <label for="exercicio">Exercício</label>
+          <input type="text" id="exercicio" name="exercicio" placeholder="Ex.: Supino reto" required>
+        </div>
+
+        <div class="campo">
+          <label for="series">Séries</label>
+          <input type="number" id="series" name="series" min="1" step="1" required>
+        </div>
+
+        <div class="campo">
+          <label for="repeticoes">Repetições por série</label>
+          <input type="number" id="repeticoes" name="repeticoes" min="1" step="1" required>
+        </div>
+
+        <div class="campo">
+          <label for="carga">Carga (kg)</label>
+          <input type="number" id="carga" name="carga" min="0" step="0.5" required>
+        </div>
+
+        <!-- Mensagem de erro: o JS vai preencher este texto -->
+        <p id="mensagem-erro" role="alert"></p>
+
+        <button type="submit">Salvar treino</button>
+      </form>
+    </section>
+
+    <!-- Seção 2: resumo e lista dos treinos salvos -->
+    <section id="historico">
+      <h2>Histórico</h2>
+
+      <p id="resumo">Treinos salvos: 0 | Volume total: 0 kg</p>
+
+      <!-- O JS vai criar os <li> aqui dentro -->
+      <ul id="lista-treinos"></ul>
+
+      <p id="aviso-vazio">Nenhum treino salvo ainda. Preencha o formulário para registrar o primeiro.</p>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>AeroFit | Projeto WEB CODE | UNAMA Parque Shopping | Filipe Morais Quintella | 04212077</p>
+  </footer>
+
+</body>
+</html>
