@@ -1,0 +1,370 @@
+/* ===== Variáveis: paleta Frutiger Aero (azul céu, aqua e verde) ===== */
+:root {
+  --azul-escuro: #0b3a5b;   /* texto principal */
+  --azul: #1f9bde;          /* botões e destaques */
+  --azul-claro: #7fe0ff;
+  --verde: #6fcf4a;
+  --vidro: rgba(255, 255, 255, 0.55);
+  --borda-vidro: rgba(255, 255, 255, 0.85);
+  --erro: #a3161c;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box; /* padding não aumenta a largura dos elementos */
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Frutiger", "Trebuchet MS", Arial, sans-serif;
+  color: var(--azul-escuro);
+  line-height: 1.5;
+  /* Brilho no canto + gradiente céu -> grama */
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.8), transparent 45%),
+    linear-gradient(180deg, #4fb8ea 0%, #9be3f0 45%, #b8ee9a 100%);
+}
+
+/* Faz o atributo hidden sempre esconder o elemento (usado no JS) */
+[hidden] {
+  display: none !important;
+}
+
+/* ===== Bolhas decorativas (só CSS, sem imagens) ===== */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0.08) 70%);
+}
+
+body::before {
+  width: 180px;
+  height: 180px;
+  top: 14%;
+  right: -40px;
+}
+
+body::after {
+  width: 110px;
+  height: 110px;
+  bottom: 12%;
+  left: -25px;
+}
+
+/* ===== Cabeçalho e menu ===== */
+.topo {
+  width: min(728px, calc(100% - 2rem));
+  margin: 1.5rem auto 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid var(--borda-vidro);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(11, 58, 91, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  letter-spacing: 0.02em;
+  /* Texto escuro com brilho branco, típico do Windows Vista/7 */
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 2px 2px rgba(255, 255, 255, 0.7);
+}
+
+.topo p {
+  margin: 0.25rem 0 1rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda-vidro);
+  background: linear-gradient(180deg, #ffffff 0%, #d4f1fb 100%);
+  color: var(--azul-escuro);
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(11, 58, 91, 0.25);
+  transition: transform 0.15s;
+}
+
+nav a:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== Conteúdo principal ===== */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Cartão de vidro (as duas seções) */
+section {
+  position: relative;
+  overflow: hidden; /* corta o brilho nas bordas arredondadas */
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--borda-vidro);
+  background: rgba(255, 255, 255, 0.8); /* reserva se o navegador não tiver blur */
+  box-shadow:
+    0 8px 24px rgba(11, 58, 91, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9); /* reflexo na borda de cima */
+}
+
+@supports (backdrop-filter: blur(10px)) {
+  section {
+    background: var(--vidro);
+    backdrop-filter: blur(10px);
+  }
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+/* Barrinha azul-verde embaixo do título da seção */
+section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--azul), var(--verde));
+}
+
+/* Reflexo de vidro na metade de cima do cartão */
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* Mantém o conteúdo acima do reflexo */
+section > * {
+  position: relative;
+}
+
+/* ===== Formulário ===== */
+form {
+  display: grid;
+  grid-template-columns: 1fr; /* celular: uma coluna */
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--azul-escuro);
+  border: 1px solid #8fcbe8;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 2px 4px rgba(11, 58, 91, 0.12);
+}
+
+/* Foco visível para quem usa teclado */
+input:focus-visible,
+button:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+input:hover {
+  border-color: var(--azul);
+}
+
+/* Classe que o JS vai colocar em campos com erro */
+input.invalido {
+  border-color: var(--erro);
+  background: #fff1f1;
+}
+
+#mensagem-erro {
+  margin: 0;
+  text-align: center;
+  min-height: 1.5em; /* evita o layout "pular" quando aparece o erro */
+  color: var(--erro);
+  font-weight: 600;
+}
+
+/* Botão brilhante estilo "gel" */
+button[type="submit"] {
+  padding: 0.8rem 1.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(11, 58, 91, 0.6);
+  border: 1px solid #0e7fc4;
+  border-radius: 999px;
+  cursor: pointer;
+  /* Metade de cima mais clara = efeito de brilho */
+  background: linear-gradient(180deg, #7fe0ff 0%, #1f9bde 50%, #0e7fc4 50%, #3cc0f0 100%);
+  box-shadow: 0 3px 8px rgba(11, 58, 91, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.08);
+}
+
+button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* ===== Histórico ===== */
+#resumo {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--borda-vidro);
+  background: linear-gradient(180deg, #ffffff 0%, #d4f1fb 100%);
+  box-shadow: 0 2px 6px rgba(11, 58, 91, 0.2);
+}
+
+#aviso-vazio {
+  margin: 0;
+  text-align: center;
+}
+
+#lista-treinos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Cada treino salvo (o JS cria <li class="treino">) */
+.treino {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--borda-vidro);
+  background: rgba(255, 255, 255, 0.75);
+  border-left: 6px solid var(--verde);
+}
+
+.treino-info strong {
+  display: block;
+}
+
+.treino-volume {
+  font-weight: 600;
+  color: #0e6aa6;
+}
+
+.btn-apagar {
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  color: var(--erro);
+  border: 1px solid var(--erro);
+  border-radius: 999px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.btn-apagar:hover {
+  background: #ffe3e3;
+}
+
+/* ===== Rodapé ===== */
+footer {
+  width: min(728px, calc(100% - 2rem));
+  margin: 1rem auto 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  border: 1px solid var(--borda-vidro);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+footer p {
+  margin: 0;
+}
+
+.autor {
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* Carga e botão centralizados */
+.campo-carga {
+  justify-self: center;
+  width: min(100%, 320px);
+  text-align: center;
+}
+
+.campo-carga input {
+  text-align: center;
+}
+
+button[type="submit"] {
+  justify-self: center;
+}
+
+/* ===== Telas maiores: formulário em duas colunas ===== */
+@media (min-width: 700px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Exercício, carga, erro e botão ocupam a linha inteira */
+  .campo:first-child,
+  .campo-carga,
+  #mensagem-erro,
+  button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
