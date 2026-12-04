@@ -4,7 +4,7 @@ Diário de treino de academia feito com HTML, CSS e JavaScript puros, com visual
 
 Projeto da avaliação WEB CODE, UNAMA Parque Shopping, curso de Ciência da Computação (Prof. Alan Martins).
 
-**Site publicado:** https://github.com/Kintella2602/AeroFit.git
+**Site publicado:** https://kintella2602.github.io/AeroFit/
 
 ## O que o site faz
 
