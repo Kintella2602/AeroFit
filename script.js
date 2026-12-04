@@ -177,3 +177,69 @@ form.addEventListener("input", limparErros);
 
 // Desenha a lista quando a página abre
 renderizar();
+
+// ----- Música de fundo (botão de fone de ouvido) -----
+const botaoMusica = document.getElementById("btn-musica");
+const musica = document.getElementById("musica");
+musica.volume = 0.3; // volume baixo (vai de 0 a 1)
+
+// Atualiza o botão conforme a música esteja ligada ou desligada
+function atualizarBotao(ligada) {
+  const texto = ligada ? "Desligar música" : "Ligar música";
+  botaoMusica.setAttribute("aria-pressed", String(ligada)); // o CSS usa isso para trocar o visual
+  botaoMusica.setAttribute("aria-label", texto);            // leitores de tela
+  botaoMusica.dataset.tooltip = texto;                      // texto da bolha ao passar o mouse
+}
+
+botaoMusica.addEventListener("click", function () {
+  if (musica.paused) {
+    // play() devolve uma Promise; o catch evita erro no console se o navegador bloquear
+    musica.play().then(function () {
+      atualizarBotao(true);
+    }).catch(function () {
+      botaoMusica.dataset.tooltip = "Não foi possível tocar";
+    });
+  } else {
+    musica.pause();
+    atualizarBotao(false);
+  }
+});
+
+// ----- Bolhas ao clicar nos botões -----
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Cria algumas bolhas na posição (x, y) da tela
+function criarBolhas(x, y) {
+  for (let i = 0; i < 6; i++) {
+    const bolha = document.createElement("span");
+    const tamanho = 8 + Math.random() * 14; // entre 8 e 22 px
+    bolha.className = "bolha-clique";
+    bolha.style.width = tamanho + "px";
+    bolha.style.height = tamanho + "px";
+    bolha.style.left = (x - tamanho / 2 + (Math.random() * 30 - 15)) + "px";
+    bolha.style.top = (y - tamanho / 2) + "px";
+    bolha.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");   // desvio para os lados
+    bolha.style.setProperty("--dy", -(80 + Math.random() * 80) + "px");  // distância que sobe
+    bolha.style.animationDuration = (1.2 + Math.random() * 0.9) + "s";
+    bolha.style.animationDelay = (Math.random() * 0.25) + "s";
+    bolha.addEventListener("animationend", function () {
+      bolha.remove(); // tira a bolha da página quando a animação termina
+    });
+    document.body.append(bolha);
+  }
+}
+
+// Um único listener no documento serve para todos os botões (inclusive os criados depois)
+document.addEventListener("click", function (evento) {
+  const botao = evento.target.closest("button, nav a");
+  if (!botao || reduzirMovimento.matches) return;
+
+  let x = evento.clientX;
+  let y = evento.clientY;
+  if (evento.detail === 0) { // clique feito pelo teclado: usa o centro do botão
+    const caixa = botao.getBoundingClientRect();
+    x = caixa.left + caixa.width / 2;
+    y = caixa.top + caixa.height / 2;
+  }
+  criarBolhas(x, y);
+});
